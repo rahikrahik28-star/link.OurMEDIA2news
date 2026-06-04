@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR MEDIA - الحقيقة بين يديك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B0000;--red2:#B22222;--red3:#CC0000;--dark:#1a0000;--white:#fff;--gray:#f5f5f5;--gray2:#e0e0e0;--text:#222;--text2:#666;--font:'Cairo',sans-serif;--serif:'Amiri',serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--white);color:var(--text);direction:rtl}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:2px solid var(--red);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:62px;box-shadow:0 2px 20px rgba(139,0,0,.1)}
+.nav-logo{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.nav-logo-icon{font-size:1.4rem;display:flex;gap:.1rem;align-items:center}
+.nav-brand{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--red);letter-spacing:1px}
+.nav-links{display:flex;gap:1rem;align-items:center}
+.nav-link{color:var(--text);font-weight:600;font-size:.9rem;padding:.3rem .5rem;border-bottom:2px solid transparent;transition:all .2s;cursor:pointer}
+.nav-link:hover{color:var(--red);border-bottom-color:var(--red)}
+.nav-auth,.nav-user{display:flex;align-items:center;gap:.6rem}
+.user-name{font-weight:700;color:var(--red);font-size:.9rem}
+.btn-primary{background:var(--red);color:var(--white);padding:.45rem 1.1rem;border-radius:6px;font-weight:700;font-size:.85rem;transition:background .2s;border:none;cursor:pointer;font-family:var(--font)}
+.btn-primary:hover{background:var(--red3)}
+.btn-ghost{background:transparent;color:var(--text);padding:.45rem .9rem;border-radius:6px;font-weight:600;font-size:.85rem;transition:all .2s;border:1.5px solid var(--gray2);cursor:pointer;font-family:var(--font)}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* HERO */
+#page-home{display:none}
+#page-home.active{display:flex;flex-direction:column}
+.hero{min-height:100vh;background:linear-gradient(135deg,rgba(139,0,0,.88) 0%,rgba(26,0,0,.95) 100%),url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1400&q=80') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.4) 100%)}
+.hero-content{position:relative;z-index:2;padding:2rem;animation:fadeUp .8s ease}
+.hero-logo-icon{font-size:2.2rem;display:flex;align-items:center;justify-content:center;gap:.4rem;margin-bottom:.3rem}
+.hero-m{font-family:var(--serif);font-size:2.8rem;color:var(--white);font-weight:700;line-height:1}
+.hero-brand{font-family:var(--serif);font-size:1.6rem;color:var(--white);letter-spacing:3px;font-weight:700}
+.hero-sub{font-size:.85rem;color:rgba(255,255,255,.65);margin:.2rem 0 .8rem}
+.hero-line{width:60px;height:2px;background:var(--red2);margin:.5rem auto 2rem}
+.hero-title{font-size:clamp(2.2rem,5vw,4.5rem);font-weight:900;color:var(--white);margin-bottom:2.5rem;text-shadow:0 4px 30px rgba(0,0,0,.5);line-height:1.2}
+.hero-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+.btn-hero1{background:var(--red);color:var(--white);padding:.9rem 2.2rem;border-radius:8px;font-size:1rem;font-weight:700;transition:all .3s;box-shadow:0 4px 20px rgba(139,0,0,.5);cursor:pointer;border:none;font-family:var(--font)}
+.btn-hero1:hover{background:var(--red3);transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,0,0,.6)}
+.btn-hero2{background:transparent;color:var(--white);padding:.9rem 2.2rem;border-radius:8px;font-size:1rem;font-weight:700;border:2px solid rgba(255,255,255,.6);transition:all .3s;cursor:pointer;font-family:var(--font)}
+.btn-hero2:hover{background:rgba(255,255,255,.15);border-color:var(--white);transform:translateY(-2px)}
+.features{padding:4rem 2rem;background:var(--gray)}
+.features-inner{max-width:1000px;margin:0 auto}
+.sec-title{text-align:center;font-size:1.8rem;font-weight:900;color:var(--red);margin-bottom:2.5rem}
+.sec-title::after{content:'';display:block;width:50px;height:3px;background:var(--red);margin:.6rem auto 0}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.feat-card{background:var(--white);border-radius:12px;padding:1.75rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.07);border-top:4px solid var(--red);transition:transform .3s,box-shadow .3s}
+.feat-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(139,0,0,.15)}
+.feat-icon{font-size:2.2rem;margin-bottom:.8rem}
+.feat-card h3{font-size:1rem;font-weight:700;color:var(--red);margin-bottom:.5rem}
+.feat-card p{color:var(--text2);line-height:1.7;font-size:.9rem}
+footer{background:var(--dark);color:rgba(255,255,255,.5);text-align:center;padding:1.25rem;font-size:.82rem}
+
+/* AUTH PAGES */
+.auth-wrap{min-height:100vh;background:var(--gray);display:flex;align-items:center;justify-content:center;padding:5rem 1rem 2rem}
+.auth-card{background:var(--white);border-radius:16px;padding:2.5rem;width:100%;max-width:460px;box-shadow:0 10px 40px rgba(0,0,0,.1);text-align:center}
+.auth-logo-wrap{margin-bottom:1.5rem}
+.auth-logo-icon{font-size:1.6rem;display:flex;justify-content:center;gap:.3rem;align-items:center}
+.auth-logo-brand{font-family:var(--serif);font-size:1.3rem;color:var(--red);font-weight:700;margin-top:.2rem}
+.auth-title{font-size:1.5rem;font-weight:900;color:var(--text);margin-bottom:.3rem}
+.auth-sub{color:var(--text2);font-size:.88rem;margin-bottom:1.75rem}
+.fg{margin-bottom:1.1rem;text-align:right}
+.fg label{display:block;font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:.35rem}
+.fi{width:100%;padding:.7rem 1rem;border:1.5px solid var(--gray2);border-radius:8px;font-size:.9rem;font-family:var(--font);direction:rtl;transition:border-color .2s;background:var(--white);color:var(--text)}
+.fi:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(139,0,0,.08)}
+.btn-submit{width:100%;background:var(--red);color:var(--white);padding:.8rem;border:none;border-radius:8px;font-size:.95rem;font-weight:700;font-family:var(--font);cursor:pointer;transition:background .2s,transform .15s;margin-top:.4rem}
+.btn-submit:hover{background:var(--red3);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.auth-sw{margin-top:1.25rem;font-size:.88rem;color:var(--text2)}
+.auth-sw span{color:var(--red);font-weight:700;cursor:pointer}
+.auth-sw span:hover{text-decoration:underline}
+.err{background:#fff0f0;color:var(--red);border:1px solid #ffcccc;border-radius:8px;padding:.65rem 1rem;font-size:.85rem;margin-bottom:.9rem;display:none;text-align:right}
+.suc{background:#f0fff4;color:#166534;border:1px solid #bbf7d0;border-radius:8px;padding:.65rem 1rem;font-size:.85rem;margin-bottom:.9rem;display:none;text-align:right}
+
+/* FEED */
+.feed-wrap{min-height:100vh;background:var(--gray);padding:80px 1.5rem 3rem}
+.feed-hdr{text-align:right;margin-bottom:1.5rem;padding-top:1.5rem;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.feed-hdr h1{font-size:1.8rem;font-weight:900;color:var(--red)}
+.feed-hdr p{color:var(--text2);font-size:.88rem}
+.search-bar{display:flex;gap:.6rem;margin-bottom:1.25rem;max-width:560px}
+.si{flex:1;padding:.68rem 1rem;border:1.5px solid var(--gray2);border-radius:8px;font-size:.9rem;font-family:var(--font);direction:rtl;background:var(--white)}
+.si:focus{outline:none;border-color:var(--red)}
+.s-btn{background:var(--red);color:var(--white);border:none;padding:.68rem 1.1rem;border-radius:8px;cursor:pointer;font-size:1rem;transition:background .2s}
+.s-btn:hover{background:var(--red3)}
+.cats{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.75rem}
+.cat-btn{padding:.45rem 1.1rem;border-radius:25px;border:1.5px solid var(--gray2);background:var(--white);font-family:var(--font);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text)}
+.cat-btn:hover{border-color:var(--red);color:var(--red)}
+.cat-btn.active{background:var(--red);color:var(--white);border-color:var(--red)}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+.art-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.art-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.art-img{width:100%;height:170px;object-fit:cover;display:block;background:linear-gradient(135deg,var(--dark),var(--red));display:flex;align-items:center;justify-content:center;color:white;font-size:2.5rem;flex-shrink:0}
+.art-img img{width:100%;height:100%;object-fit:cover;display:block}
+.art-body{padding:1.1rem}
+.art-cat{display:inline-block;background:var(--red);color:var(--white);padding:.18rem .65rem;border-radius:20px;font-size:.72rem;font-weight:700;margin-bottom:.6rem}
+.art-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.4rem;line-height:1.5}
+.art-excerpt{font-size:.82rem;color:var(--text2);line-height:1.6;margin-bottom:.6rem}
+.art-meta{font-size:.77rem;color:var(--text2);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.art-author{font-weight:700;color:var(--red)}
+.ai-dot{display:inline-flex;align-items:center;gap:.25rem;font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:10px}
+.ai-ok{background:#dcfce7;color:#166534}
+.ai-warn{background:#fef3c7;color:#92400e}
+.ai-none{background:#f3f4f6;color:#6b7280}
+.no-art{text-align:center;padding:3rem;color:var(--text2);font-size:.95rem;grid-column:1/-1}
+
+/* ARTICLE DETAIL */
+.art-detail-wrap{min-height:100vh;background:var(--white);padding:80px 1.5rem 3rem}
+.art-detail-inner{max-width:760px;margin:0 auto;padding-top:2rem}
+.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--red);font-weight:700;font-size:.88rem;cursor:pointer;margin-bottom:1.5rem;border:none;background:none;font-family:var(--font)}
+.back-btn:hover{text-decoration:underline}
+.art-d-cat{display:inline-block;border:1.5px solid var(--red);color:var(--red);padding:.25rem .9rem;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:1.25rem}
+.art-d-title{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;color:var(--text);line-height:1.3;margin-bottom:.9rem;font-family:var(--serif)}
+.art-d-excerpt{font-size:1rem;color:var(--text2);margin-bottom:1.25rem;border-right:3px solid var(--red);padding-right:.9rem}
+.art-d-meta{display:flex;gap:.9rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--gray2);border-bottom:1px solid var(--gray2);margin-bottom:1.75rem;font-size:.85rem;color:var(--text2);flex-wrap:wrap}
+.art-d-author{font-weight:700;color:var(--red)}
+.art-d-hero{width:100%;height:360px;object-fit:cover;border-radius:12px;margin-bottom:1.75rem;background:linear-gradient(135deg,var(--dark),var(--red));display:block}
+.art-d-content{font-size:1rem;line-height:1.95;color:var(--text);white-space:pre-wrap}
+.ai-verify-box{background:#f0f7ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.ai-verify-hdr{font-weight:700;color:#1e40af;font-size:.88rem;display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.ai-score{font-size:1.4rem;font-weight:900}
+.ai-verdict{font-weight:700;font-size:.9rem}
+.ai-note{font-size:.82rem;color:var(--text2);margin-top:.3rem}
+
+/* DASHBOARD */
+.dash-wrap{min-height:100vh;background:var(--gray);padding:80px 1.5rem 3rem}
+.dash-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-top:1.5rem;flex-wrap:wrap;gap:1rem}
+.dash-hdr h1{font-size:1.8rem;font-weight:900;color:var(--red)}
+.dash-hdr p{color:var(--text2);font-size:.85rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.1rem;margin-bottom:1.75rem}
+.stat-card{background:var(--white);border-radius:12px;padding:1.4rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);border-top:3px solid var(--red)}
+.stat-num{font-size:2.2rem;font-weight:900;color:var(--red)}
+.stat-lbl{font-size:.85rem;color:var(--text2);font-weight:600}
+.dash-table{background:var(--white);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);overflow:hidden}
+.dash-table-hdr{padding:1.1rem 1.4rem;border-bottom:1px solid var(--gray2);font-weight:700;font-size:.95rem}
+.art-row{padding:.9rem 1.4rem;border-bottom:1px solid var(--gray);display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap;transition:background .15s}
+.art-row:hover{background:var(--gray)}
+.art-row:last-child{border-bottom:none}
+.art-row-info{flex:1;min-width:180px}
+.art-row-title{font-weight:700;font-size:.88rem;margin-bottom:.2rem}
+.art-row-meta{font-size:.75rem;color:var(--text2)}
+.art-row-actions{display:flex;gap:.45rem;flex-shrink:0}
+.btn-edit{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:.35rem .75rem;border-radius:6px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .15s}
+.btn-edit:hover{background:#dbeafe}
+.btn-del{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;padding:.35rem .75rem;border-radius:6px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .15s}
+.btn-del:hover{background:#ffe4e6}
+
+/* PROFILE */
+.prof-wrap{min-height:100vh;background:var(--gray);padding:80px 1.5rem 3rem}
+.prof-hdr{text-align:right;margin-bottom:1.5rem;padding-top:1.5rem}
+.prof-hdr h1{font-size:1.8rem;font-weight:900;color:var(--red)}
+.prof-card{max-width:640px;margin:0 auto;background:var(--white);border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.prof-card-title{font-size:1.15rem;font-weight:900;margin-bottom:.2rem}
+.prof-card-sub{font-size:.82rem;color:var(--text2);margin-bottom:1.25rem}
+.prof-info{background:var(--gray);border-radius:10px;padding:.9rem 1.1rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.25rem}
+.prof-info-item label{font-size:.75rem;color:var(--text2);display:block;margin-bottom:.2rem;font-weight:600}
+.prof-info-item span{font-weight:700;font-size:.9rem}
+.role-badge{display:inline-block;background:var(--red);color:white;padding:.15rem .65rem;border-radius:20px;font-size:.75rem;font-weight:700}
+.role-badge.v{background:#6b7280}
+.sec-lbl{font-weight:700;font-size:.9rem;margin-bottom:.6rem}
+.role-sel{width:100%;padding:.68rem 1rem;border:1.5px solid var(--gray2);border-radius:8px;font-family:var(--font);font-size:.9rem;direction:rtl;margin-bottom:.4rem;background:var(--white);cursor:pointer}
+.role-sel:focus{outline:none;border-color:var(--red)}
+.role-hint{font-size:.78rem;color:var(--text2);margin-bottom:1.1rem}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);animation:fadeIn .2s ease}
+.modal-box{background:var(--white);border-radius:16px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.4rem 0;margin-bottom:1.25rem}
+.modal-title{font-size:1.2rem;font-weight:900}
+.modal-cls{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text2);line-height:1;padding:.2rem}
+.modal-body{padding:0 1.4rem 1.4rem}
+
+/* AI Verify in Modal */
+.ai-mod-sec{background:#f8faff;border:1.5px solid #c7d7fe;border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.1rem;text-align:center}
+.ai-mod-title{font-weight:700;color:#1e3a8a;font-size:.85rem;margin-bottom:.4rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.btn-verify{background:#1e3a8a;color:white;border:none;padding:.55rem 1.4rem;border-radius:8px;font-family:var(--font);font-size:.85rem;font-weight:700;cursor:pointer;transition:background .2s;margin-top:.4rem}
+.btn-verify:hover{background:#1d4ed8}
+.btn-verify:disabled{opacity:.6;cursor:not-allowed}
+.verify-res{margin-top:.65rem;font-size:.82rem;line-height:1.5}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:.35rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media(max-width:640px){
+.hero-title{font-size:2rem}
+.hero-btns{flex-direction:column;align-items:center}
+.btn-hero1,.btn-hero2{width:100%;max-width:280px}
+.prof-info{grid-template-columns:1fr}
+.navbar{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="goHome()">
+    <div class="nav-logo-icon">🎙📰<span style="font-family:var(--serif);font-size:1.5rem;color:var(--red);font-weight:700">M</span></div>
+    <span class="nav-brand">OUR MEDIA</span>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link" onclick="showFeed()">الأخبار</span>
+    <span class="nav-link hidden" id="nav-dash" onclick="showDash()">لوحة التحكم</span>
+  </div>
+  <div class="nav-auth" id="navAuth">
+    <button class="btn-ghost" onclick="showSignin()">تسجيل الدخول</button>
+    <button class="btn-primary" onclick="showSignup()">إنشاء حساب</button>
+  </div>
+  <div class="nav-user hidden" id="navUser">
+    <span class="user-name" id="navUserName"></span>
+    <span class="nav-link" onclick="showProfile()">الملف الشخصي</span>
+    <button class="btn-ghost" onclick="logout()">تسجيل الخروج</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-logo-icon">🎙📰<span class="hero-m">M</span></div>
+      <div class="hero-brand">OUR MEDIA</div>
+      <div class="hero-sub">الحقيقة بين يديك</div>
+      <div class="hero-line"></div>
+      <h1 class="hero-title">الحقيقة بين يديك</h1>
+      <div class="hero-btns">
+        <button class="btn-hero1" onclick="showFeed()">تصفح الأخبار</button>
+        <button class="btn-hero2" onclick="showSignup()">انضم إلينا</button>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="features-inner">
+      <h2 class="sec-title">لماذا OUR MEDIA؟</h2>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon">🤖</div>
+          <h3>التحقق بالذكاء الاصطناعي</h3>
+          <p>نتحقق من كل مقال قبل النشر بتقنية AI لضمان دقة المعلومات وموثوقيتها</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⚡</div>
+          <h3>أخبار فورية</h3>
+          <p>تابع آخر الأخبار فور حدوثها من مصادر موثوقة ومحررين معتمدين</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📊</div>
+          <h3>تنوع التصنيفات</h3>
+          <p>سياسة، رياضة، ثقافة، تكنولوجيا، اقتصاد — كل ما يهمك في مكان واحد</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>© OUR MEDIA 2026 — الحقيقة بين يديك. جميع الحقوق محفوظة.</footer>
+</div>
+
+<!-- SIGN UP PAGE -->
+<div id="page-signup" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <div class="auth-logo-icon">🎙📰<span style="font-family:var(--serif);font-size:1.8rem;color:var(--red);font-weight:700">M</span></div>
+        <div class="auth-logo-brand">OUR MEDIA</div>
+      </div>
+      <div class="auth-title">انضم إلى OUR MEDIA</div>
+      <div class="auth-sub">الحقيقة بين يديك</div>
+      <div class="err" id="signup-err"></div>
+      <div class="fg">
+        <label>الاسم</label>
+        <input class="fi" type="text" id="signup-name" placeholder="أدخل اسمك الكامل">
+      </div>
+      <div class="fg">
+        <label>البريد الإلكتروني</label>
+        <input class="fi" type="email" id="signup-email" placeholder="أدخل بريدك الإلكتروني" dir="ltr">
+      </div>
+      <div class="fg">
+        <label>كلمة المرور</label>
+        <input class="fi" type="password" id="signup-pass" placeholder="أنشئ كلمة مرور" dir="ltr">
+      </div>
+      <button class="btn-submit" onclick="doSignup()">إنشاء حساب</button>
+      <div class="auth-sw">لديك حساب؟ <span onclick="showSignin()">سجل الدخول</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN IN PAGE -->
+<div id="page-signin" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <div class="auth-logo-icon">🎙📰<span style="font-family:var(--serif);font-size:1.8rem;color:var(--red);font-weight:700">M</span></div>
+        <div class="auth-logo-brand">OUR MEDIA</div>
+      </div>
+      <div class="auth-title">مرحباً بعودتك</div>
+      <div class="auth-sub">سجّل دخولك للمتابعة</div>
+      <div class="err" id="signin-err"></div>
+      <div class="fg">
+        <label>البريد الإلكتروني</label>
+        <input class="fi" type="email" id="signin-email" placeholder="أدخل بريدك الإلكتروني" dir="ltr">
+      </div>
+      <div class="fg">
+        <label>كلمة المرور</label>
+        <input class="fi" type="password" id="signin-pass" placeholder="كلمة المرور" dir="ltr">
+      </div>
+      <button class="btn-submit" onclick="doSignin()">تسجيل الدخول</button>
+      <div class="auth-sw">ليس لديك حساب؟ <span onclick="showSignup()">أنشئ حساباً</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEED PAGE -->
+<div id="page-feed" class="page">
+  <div class="feed-wrap">
+    <div class="feed-hdr">
+      <div>
+        <h1>الأخبار</h1>
+        <p>تصفح أحدث الأخبار والمقالات</p>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input class="si" type="text" id="search-input" placeholder="...ابحث عن مقال" oninput="renderFeed()">
+      <button class="s-btn">🔍</button>
+    </div>
+    <div class="cats" id="cats-bar">
+      <button class="cat-btn active" data-cat="الكل" onclick="setCat(this)">الكل</button>
+      <button class="cat-btn" data-cat="سياسة" onclick="setCat(this)">سياسة</button>
+      <button class="cat-btn" data-cat="رياضة" onclick="setCat(this)">رياضة</button>
+      <button class="cat-btn" data-cat="ثقافة" onclick="setCat(this)">ثقافة</button>
+      <button class="cat-btn" data-cat="تكنولوجيا" onclick="setCat(this)">تكنولوجيا</button>
+      <button class="cat-btn" data-cat="اقتصاد" onclick="setCat(this)">اقتصاد</button>
+    </div>
+    <div class="art-grid" id="art-grid"></div>
+  </div>
+</div>
+
+<!-- ARTICLE DETAIL PAGE -->
+<div id="page-article" class="page">
+  <div class="art-detail-wrap">
+    <div class="art-detail-inner" id="art-detail-inner"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="page-dash" class="page">
+  <div class="dash-wrap">
+    <div class="dash-hdr">
+      <div>
+        <h1>لوحة التحكم</h1>
+        <p>إدارة مقالاتك ومتابعة الإحصائيات</p>
+      </div>
+      <button class="btn-primary" onclick="openNewModal()">+ مقال جديد</button>
+    </div>
+    <div class="stats-grid" id="dash-stats"></div>
+    <div class="dash-table">
+      <div class="dash-table-hdr">مقالاتي</div>
+      <div id="dash-articles"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="page-profile" class="page">
+  <div class="prof-wrap">
+    <div class="prof-hdr">
+      <h1>الملف الشخصي</h1>
+    </div>
+    <div class="prof-card">
+      <div class="prof-card-title">المعلومات الشخصية</div>
+      <div class="prof-card-sub">قم بإدارة دورك في المنصة والنبذة التعريفية الخاصة بك</div>
+      <div class="prof-info" id="prof-info"></div>
+      <div class="sec-lbl">الدور في المنصة</div>
+      <select class="role-sel" id="role-sel">
+        <option value="visitor">زائر — قراءة الأخبار فقط</option>
+        <option value="journalist">إعلامي — نشر وإدارة المقالات</option>
+      </select>
+      <div class="role-hint">الإعلاميون يمكنهم نشر وتعديل مقالاتهم الخاصة.</div>
+      <div class="suc" id="prof-suc"></div>
+      <button class="btn-submit" onclick="saveProfile()">حفظ التغييرات</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW / EDIT ARTICLE -->
+<div class="modal-ov hidden" id="art-modal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-title">إنشاء مقال جديد</div>
+      <button class="modal-cls" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="err" id="modal-err"></div>
+      <!-- AI Verify Section -->
+      <div class="ai-mod-sec">
+        <div class="ai-mod-title">🤖 التحقق بالذكاء الاصطناعي قبل النشر</div>
+        <div style="font-size:.8rem;color:#3b5bdb;margin-bottom:.4rem">تحقق من موثوقية المحتوى قبل النشر باستخدام Claude AI</div>
+        <button class="btn-verify" id="verify-btn" onclick="runVerify()">🔍 فحص المحتوى</button>
+        <div class="verify-res hidden" id="verify-res"></div>
+      </div>
+
+      <div class="fg">
+        <label>العنوان</label>
+        <input class="fi" type="text" id="m-title" placeholder="عنوان المقال">
+      </div>
+      <div class="fg">
+        <label>الملخص</label>
+        <textarea class="fi" id="m-excerpt" rows="2" placeholder="ملخص قصير للمقال" style="resize:vertical"></textarea>
+      </div>
+      <div class="fg">
+        <label>التصنيف</label>
+        <select class="fi" id="m-cat">
+          <option value="سياسة">سياسة</option>
+          <option value="رياضة">رياضة</option>
+          <option value="ثقافة">ثقافة</option>
+          <option value="تكنولوجيا">تكنولوجيا</option>
+          <option value="اقتصاد">اقتصاد</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>رابط الصورة (اختياري)</label>
+        <input class="fi" type="url" id="m-img" placeholder="https://..." dir="ltr">
+      </div>
+      <div class="fg">
+        <label>المحتوى</label>
+        <textarea class="fi" id="m-content" rows="7" placeholder="اكتب نص المقال هنا..." style="resize:vertical"></textarea>
+      </div>
+      <button class="btn-submit" id="modal-submit-btn" onclick="submitArticle()">نشر المقال</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== STATE ======
+let currentPage = 'home';
+let currentCat = 'الكل';
+let editingId = null;
+let verifyResult = null;
+
+// ====== STORAGE ======
+const get = k => JSON.parse(localStorage.getItem(k) || 'null');
+const set = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+function getUsers(){ return get('om_users') || []; }
+function getArticles(){ return get('om_articles') || []; }
+function getCurrentUser(){
+  const id = localStorage.getItem('om_session');
+  if(!id) return null;
+  return getUsers().find(u=>u.id===id)||null;
+}
+function updateUser(u){
+  const users = getUsers();
+  const i = users.findIndex(x=>x.id===u.id);
+  if(i!==-1){ users[i]=u; set('om_users',users); }
+}
+
+// ====== AUTH ======
+function doSignup(){
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-pass').value;
+  const errEl = document.getElementById('signup-err');
+  errEl.style.display='none';
+  if(!name||!email||!pass){ showErr(errEl,'يرجى ملء جميع الحقول'); return; }
+  if(pass.length<6){ showErr(errEl,'كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+  const users = getUsers();
+  if(users.find(u=>u.email===email)){ showErr(errEl,'البريد الإلكتروني مستخدم مسبقاً'); return; }
+  const user = { id:'u_'+Date.now(), name, email, password:pass, role:'visitor', createdAt:new Date().toISOString() };
+  users.push(user);
+  set('om_users',users);
+  localStorage.setItem('om_session',user.id);
+  updateNavbar();
+  showFeed();
+}
+
+function doSignin(){
+  const email = document.getElementById('signin-email').value.trim();
+  const pass = document.getElementById('signin-pass').value;
+  const errEl = document.getElementById('signin-err');
+  errEl.style.display='none';
+  const user = getUsers().find(u=>u.email===email&&u.password===pass);
+  if(!user){ showErr(errEl,'البريد الإلكتروني أو كلمة المرور غير صحيحة'); return; }
+  localStorage.setItem('om_session',user.id);
+  updateNavbar();
+  showFeed();
+}
+
+function logout(){
+  localStorage.removeItem('om_session');
+  updateNavbar();
+  showPage('home');
+}
+
+// ====== NAVBAR ======
+function updateNavbar(){
+  const user = getCurrentUser();
+  const navAuth = document.getElementById('navAuth');
+  const navUser = document.getElementById('navUser');
+  const navUserName = document.getElementById('navUserName');
+  const navDash = document.getElementById('nav-dash');
+  if(user){
+    navAuth.classList.add('hidden');
+    navUser.classList.remove('hidden');
+    navUserName.textContent = user.name;
+    if(user.role==='journalist') navDash.classList.remove('hidden');
+    else navDash.classList.add('hidden');
+  } else {
+    navAuth.classList.remove('hidden');
+    navUser.classList.add('hidden');
+    navDash.classList.add('hidden');
+  }
+}
+
+// ====== PAGE ROUTING ======
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  currentPage = name;
+  window.scrollTo(0,0);
+}
+function goHome(){ showPage('home'); }
+function showSignup(){ showPage('signup'); }
+function showSignin(){ showPage('signin'); }
+function showProfile(){ renderProfile(); showPage('profile'); }
+function showFeed(){ renderFeed(); showPage('feed'); }
+function showDash(){
+  const user = getCurrentUser();
+  if(!user||user.role!=='journalist'){ alert('هذه الصفحة للإعلاميين فقط'); return; }
+  renderDash(); showPage('dash');
+}
+
+// ====== FEED ======
+function setCat(btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  renderFeed();
+}
+
+function renderFeed(){
+  const grid = document.getElementById('art-grid');
+  const q = (document.getElementById('search-input')||{}).value?.toLowerCase()||'';
+  let arts = getArticles();
+  if(currentCat!=='الكل') arts = arts.filter(a=>a.category===currentCat);
+  if(q) arts = arts.filter(a=>a.title.toLowerCase().includes(q)||a.excerpt.toLowerCase().includes(q));
+  arts = arts.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  
+  if(!arts.length){
+    grid.innerHTML='<div class="no-art">لا توجد مقالات تطابق بحثك.</div>';
+    return;
+  }
+  grid.innerHTML = arts.map(a=>`
+    <div class="art-card" onclick="showArticle(${a.id})">
+      <div class="art-img" style="height:170px;${a.imageUrl?'padding:0':''}">
+        ${a.imageUrl?`<img src="${a.imageUrl}" alt="" onerror="this.parentElement.innerHTML='📰'">`:getEmoji(a.category)}
+      </div>
+      <div class="art-body">
+        <span class="art-cat">${a.category}</span>
+        ${a.aiVerified!==undefined?`<span class="ai-dot ${a.aiVerified?'ai-ok':'ai-none'}" style="margin-right:.4rem">${a.aiVerified?'✓ موثّق':'◌ غير فحوص'}</span>`:''}
+        <div class="art-title">${a.title}</div>
+        <div class="art-excerpt">${a.excerpt}</div>
+        <div class="art-meta">
+          <span class="art-author">${a.authorName||'مستخدم'}</span>
+          <span>•</span>
+          <span>${fmtDate(a.createdAt)}</span>
+          <span>•</span>
+          <span>${a.views||0} قراءة</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getEmoji(cat){
+  const map={سياسة:'🏛️',رياضة:'⚽',ثقافة:'🎭',تكنولوجيا:'💻',اقتصاد:'📈'};
+  return map[cat]||'📰';
+}
+
+// ====== ARTICLE DETAIL ======
+function showArticle(id){
+  const arts = getArticles();
+  const a = arts.find(x=>x.id===id);
+  if(!a) return;
+  // increment views
+  const idx = arts.findIndex(x=>x.id===id);
+  arts[idx].views=(arts[idx].views||0)+1;
+  set('om_articles',arts);
+
+  let aiBox = '';
+  if(a.aiScore!==null&&a.aiScore!==undefined){
+    const color = a.aiScore>=70?'#166534':a.aiScore>=40?'#92400e':'#9a3412';
+    const bg = a.aiScore>=70?'#f0fff4':a.aiScore>=40?'#fefce8':'#fff1f2';
+    const border = a.aiScore>=70?'#bbf7d0':a.aiScore>=40?'#fde68a':'#fecdd3';
+    aiBox=`<div class="ai-verify-box" style="background:${bg};border-color:${border}">
+      <div class="ai-verify-hdr">🤖 نتيجة التحقق بالذكاء الاصطناعي</div>
+      <span class="ai-score" style="color:${color}">${a.aiScore}%</span>
+      <span class="ai-verdict" style="color:${color};margin-right:.5rem">${a.aiNote?.split('.')[0]||a.aiVerified?'موثوق':'غير محدد'}</span>
+      <div class="ai-note">${a.aiNote||''}</div>
+    </div>`;
+  }
+
+  document.getElementById('art-detail-inner').innerHTML=`
+    <button class="back-btn" onclick="showFeed()">← العودة للأخبار</button>
+    <span class="art-d-cat">${a.category}</span>
+    <h1 class="art-d-title">${a.title}</h1>
+    <div class="art-d-excerpt">${a.excerpt}</div>
+    <div class="art-d-meta">
+      <span class="art-d-author">${a.authorName||'مستخدم'}</span>
+      <span>•</span>
+      <span>${fmtDate(a.createdAt)}</span>
+      <span>•</span>
+      <span>${a.views||0} قراءة</span>
+    </div>
+    ${aiBox}
+    ${a.imageUrl?`<img class="art-d-hero" src="${a.imageUrl}" alt="" onerror="this.style.display='none'">`:
+      `<div class="art-d-hero" style="display:flex;align-items:center;justify-content:center;font-size:5rem">${getEmoji(a.category)}</div>`}
+    <div class="art-d-content">${a.content}</div>
+  `;
+  showPage('article');
+}
+
+// ====== DASHBOARD ======
+function renderDash(){
+  const user = getCurrentUser();
+  if(!user) return;
+  const arts = getArticles().filter(a=>a.authorId===user.id);
+  const totalViews = arts.reduce((s,a)=>s+(a.views||0),0);
+  
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${arts.length}</div><div class="stat-lbl">مقال منشور</div></div>
+    <div class="stat-card"><div class="stat-num">${totalViews}</div><div class="stat-lbl">إجمالي القراءات</div></div>
+    <div class="stat-card"><div class="stat-num">${arts.filter(a=>a.aiVerified).length}</div><div class="stat-lbl">مقال موثّق AI</div></div>
+  `;
+  
+  if(!arts.length){
+    document.getElementById('dash-articles').innerHTML='<div class="no-art">لا توجد مقالات بعد. انقر "+ مقال جديد" للبدء.</div>';
+    return;
+  }
+  document.getElementById('dash-articles').innerHTML = arts.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(a=>`
+    <div class="art-row">
+      <div class="art-row-info">
+        <div class="art-row-title">${a.title}</div>
+        <div class="art-row-meta">${a.category} • ${fmtDate(a.createdAt)} • ${a.views||0} قراءة</div>
+      </div>
+      <div class="art-row-actions">
+        <button class="btn-edit" onclick="openEditModal(${a.id})">تعديل</button>
+        <button class="btn-del" onclick="delArticle(${a.id})">حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function delArticle(id){
+  if(!confirm('هل أنت متأكد من حذف هذا المقال؟')) return;
+  const arts = getArticles().filter(a=>a.id!==id);
+  set('om_articles',arts);
+  renderDash();
+}
+
+// ====== MODAL ======
+function openNewModal(){
+  editingId = null;
+  verifyResult = null;
+  document.getElementById('modal-title').textContent = 'إنشاء مقال جديد';
+  document.getElementById('m-title').value='';
+  document.getElementById('m-excerpt').value='';
+  document.getElementById('m-img').value='';
+  document.getElementById('m-content').value='';
+  document.getElementById('m-cat').value='سياسة';
+  document.getElementById('modal-err').style.display='none';
+  document.getElementById('verify-res').classList.add('hidden');
+  document.getElementById('verify-btn').disabled=false;
+  document.getElementById('verify-btn').textContent='🔍 فحص المحتوى';
+  document.getElementById('art-modal').classList.remove('hidden');
+}
+
+function openEditModal(id){
+  const a = getArticles().find(x=>x.id===id);
+  if(!a) return;
+  editingId = id;
+  verifyResult = a.aiScore!==null?{score:a.aiScore,note:a.aiNote}:null;
+  document.getElementById('modal-title').textContent = 'تعديل المقال';
+  document.getElementById('m-title').value=a.title;
+  document.getElementById('m-excerpt').value=a.excerpt;
+  document.getElementById('m-img').value=a.imageUrl||'';
+  document.getElementById('m-content').value=a.content;
+  document.getElementById('m-cat').value=a.category;
+  document.getElementById('modal-err').style.display='none';
+  document.getElementById('verify-res').classList.add('hidden');
+  document.getElementById('verify-btn').disabled=false;
+  document.getElementById('verify-btn').textContent='🔍 فحص المحتوى';
+  document.getElementById('art-modal').classList.remove('hidden');
+}
+
+function closeModal(){
+  document.getElementById('art-modal').classList.add('hidden');
+  editingId=null; verifyResult=null;
+}
+
+async function runVerify(){
+  const title = document.getElementById('m-title').value.trim();
+  const content = document.getElementById('m-content').value.trim();
+  if(!title||!content){ alert('يرجى إدخال العنوان والمحتوى أولاً'); return; }
+  
+  const btn = document.getElementById('verify-btn');
+  const res = document.getElementById('verify-res');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span> جارٍ الفحص...';
+  res.classList.add('hidden');
+  
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:400,
+        messages:[{role:'user',content:`أنت محرر صحفي متخصص في التحقق من الأخبار. حلل المقال التالي:\nالعنوان: ${title}\nالمحتوى: ${content.slice(0,1200)}\n\nأجب بـ JSON فقط:\n{"score":85,"verdict":"موثوق","note":"سبب موجز بالعربية في جملة واحدة"}`}]
+      })
+    });
+    const data = await resp.json();
+    const text = (data.content?.[0]?.text||'').replace(/\`\`\`json|\`\`\`/g,'').trim();
+    verifyResult = JSON.parse(text);
+  } catch(e){
+    verifyResult = {score:60,verdict:'غير محدد',note:'تعذّر التحقق الآن، يمكنك النشر وسيُراجَع لاحقاً'};
+  }
+  
+  const color = verifyResult.score>=70?'#166534':verifyResult.score>=40?'#92400e':'#9a3412';
+  const bg = verifyResult.score>=70?'#f0fff4':verifyResult.score>=40?'#fefce8':'#fff1f2';
+  res.style.cssText=`background:${bg};border-radius:8px;padding:.6rem .9rem;color:${color};font-weight:600`;
+  res.innerHTML=`<strong>${verifyResult.score}% — ${verifyResult.verdict}</strong><br><span style="font-weight:400">${verifyResult.note}</span>`;
+  res.classList.remove('hidden');
+  btn.disabled=false;
+  btn.textContent='🔄 إعادة الفحص';
+}
+
+function submitArticle(){
+  const user = getCurrentUser();
+  if(!user) return;
+  const title = document.getElementById('m-title').value.trim();
+  const excerpt = document.getElementById('m-excerpt').value.trim();
+  const content = document.getElementById('m-content').value.trim();
+  const category = document.getElementById('m-cat').value;
+  const imageUrl = document.getElementById('m-img').value.trim();
+  const errEl = document.getElementById('modal-err');
+  
+  if(!title||!excerpt||!content){ showErr(errEl,'يرجى ملء العنوان والملخص والمحتوى'); return; }
+  
+  const arts = getArticles();
+  if(editingId!==null){
+    const idx = arts.findIndex(a=>a.id===editingId);
+    if(idx!==-1){
+      arts[idx]={...arts[idx],title,excerpt,content,category,imageUrl,
+        aiVerified:verifyResult?verifyResult.score>=70:arts[idx].aiVerified,
+        aiScore:verifyResult?verifyResult.score:arts[idx].aiScore,
+        aiNote:verifyResult?verifyResult.note:arts[idx].aiNote
+      };
+      set('om_articles',arts);
+    }
+  } else {
+    const newArt={
+      id: Date.now(),
+      title,excerpt,content,category,imageUrl,
+      authorId:user.id, authorName:user.name,
+      views:0,
+      aiVerified: verifyResult?verifyResult.score>=70:false,
+      aiScore: verifyResult?verifyResult.score:null,
+      aiNote: verifyResult?verifyResult.note:'',
+      createdAt:new Date().toISOString()
+    };
+    arts.push(newArt);
+    set('om_articles',arts);
+  }
+  closeModal();
+  renderDash();
+}
+
+// ====== PROFILE ======
+function renderProfile(){
+  const user = getCurrentUser();
+  if(!user) return;
+  document.getElementById('prof-info').innerHTML=`
+    <div class="prof-info-item"><label>الاسم</label><span>${user.name}</span></div>
+    <div class="prof-info-item"><label>البريد الإلكتروني</label><span style="font-size:.8rem">${user.email}</span></div>
+  `;
+  document.getElementById('role-sel').value = user.role;
+  document.getElementById('prof-suc').style.display='none';
+}
+
+function saveProfile(){
+  const user = getCurrentUser();
+  if(!user) return;
+  user.role = document.getElementById('role-sel').value;
+  updateUser(user);
+  updateNavbar();
+  const suc = document.getElementById('prof-suc');
+  suc.textContent='تم حفظ التغييرات بنجاح ✓';
+  suc.style.display='block';
+  setTimeout(()=>suc.style.display='none',3000);
+}
+
+// ====== UTILS ======
+function showErr(el, msg){ el.textContent=msg; el.style.display='block'; }
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'}); }
+  catch(e){ return iso; }
+}
+
+// ====== SEED DEMO DATA ======
+function seedDemo(){
+  if((get('om_articles')||[]).length>0) return;
+  set('om_articles',[
+    {id:1,title:'الجزائر تحتفل بالذكرى الثامنة والستين لاستقلالها',excerpt:'احتفلت الجزائر بذكرى استقلالها في أجواء وطنية بهيجة',category:'سياسة',imageUrl:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80',content:'احتفلت الجزائر اليوم بالذكرى الثامنة والستين لاستقلالها الوطني في أجواء وطنية بهيجة، حيث نُظمت عروض عسكرية وفعاليات ثقافية في مختلف أرجاء الوطن.\n\nوأكد رئيس الجمهورية في كلمته أن الجزائر ماضية في مسار البناء والتنمية، مشيراً إلى المنجزات التي تحققت خلال السنوات الأخيرة في مختلف القطاعات.',authorId:'demo',authorName:'التحرير',views:142,aiVerified:true,aiScore:92,aiNote:'المحتوى موثوق ويتوافق مع الأحداث الوطنية الموثقة.',createdAt:new Date(Date.now()-86400000).toISOString()},
+    {id:2,title:'الاتحاد يفوز بكأس الجزائر لكرة القدم',excerpt:'حسم اتحاد العاصمة نهائي كأس الجزائر بفوز مثير أمام الشباب',category:'رياضة',imageUrl:'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80',content:'أحرز فريق اتحاد العاصمة لقب كأس الجزائر لكرة القدم بعد مباراة نهائية مثيرة أمام منافسه الشباب الرياضي البليدي.\n\nجاء هدف الفوز في الدقيقة التسعين من ركلة جزاء أثارت جدلاً واسعاً في الأوساط الرياضية. وعقب المباراة، عبّر مدرب الفريق الفائز عن سعادته بهذا الإنجاز.',authorId:'demo',authorName:'قسم الرياضة',views:89,aiVerified:true,aiScore:85,aiNote:'محتوى رياضي موثوق وواضح.',createdAt:new Date(Date.now()-172800000).toISOString()},
+    {id:3,title:'باحثون جزائريون يطورون خوارزمية في الذكاء الاصطناعي',excerpt:'فريق من جامعة هواري بومدين يحقق إنجازاً في معالجة اللغة العربية',category:'تكنولوجيا',imageUrl:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80',content:'أعلن فريق من الباحثين الجزائريين في جامعة هواري بومدين للعلوم والتكنولوجيا عن تطوير خوارزمية متقدمة لمعالجة اللغة العربية بتقنية الذكاء الاصطناعي.\n\nوأشار الفريق إلى أن هذه الخوارزمية تتفوق على نظيراتها في دقة الترجمة والفهم السياقي للهجات العربية المختلفة، مما يمثل قفزة نوعية في مجال تكنولوجيا اللغة.',authorId:'demo',authorName:'قسم التكنولوجيا',views:234,aiVerified:false,aiScore:72,aiNote:'المحتوى يحتاج مصادر إضافية للتحقق الكامل.',createdAt:new Date(Date.now()-259200000).toISOString()},
+    {id:4,title:'ارتفاع ملحوظ في أسعار النفط بالأسواق العالمية',excerpt:'سجّلت أسعار النفط الخام ارتفاعاً ملحوظاً بسبب توترات جيوسياسية',category:'اقتصاد',imageUrl:'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=600&q=80',content:'سجّلت أسعار النفط الخام ارتفاعاً ملحوظاً في الأسواق العالمية خلال الساعات الأخيرة، في ظل توترات جيوسياسية متصاعدة تؤثر على سلاسل الإمداد.\n\nوبلغ سعر برميل خام برنت ما يزيد عن 85 دولاراً، في حين تجاوز خام تكساس الوسيط 83 دولاراً، مما ينعكس إيجابياً على عائدات الجزائر النفطية.',authorId:'demo',authorName:'قسم الاقتصاد',views:56,aiVerified:true,aiScore:80,aiNote:'المعلومات الاقتصادية موثوقة ومتسقة مع البيانات المتاحة.',createdAt:new Date(Date.now()-345600000).toISOString()}
+  ]);
+}
+
+// ====== INIT ======
+seedDemo();
+updateNavbar();
+</script>
+</body>
+</html>
